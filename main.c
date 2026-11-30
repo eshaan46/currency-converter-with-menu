@@ -1,29 +1,53 @@
 #include "stdio.h"
-#define USD 1
-#define EUR 1.1052
-#define JPY 0.0063
-#define GBP 1.3227
-#define CNY 1.1928
-#define CHF 1.1928
-#define AUD 0.6785
-#define CAD 0.7014
-#define HKD 0.1275
-#define SGD 0.7763
-#define INR 0.0106
-#define KRW 0.00075
-#define MXN 0.0538
-#define SEK 0.0995
-#define NZD 0.5532
-#define NOK 0.1046
-#define BRL 0.1766
-#define ZAR 0.0590
-#define PLN 0.2505
-#define TRY 0.0199
-float amnt = 0.0 ;
-int main ()
+#include "strlib.h"
+#include "stdlib.h"
+#include "curr_val.h"
+
+char currency_list[20][4] = {{"USD"},{"EUR"},{"JPY"},{"GBP"},{"CNY"},{"CHF"},{"AUD"},{"CAD"},{"HKD"},{"SGD"},{"INR"},{"KRW"},{"MXN"},{"SEK"},{"NZD"},{"NOK"},{"BRL"},{"ZAR"},{"PLN"},{"TRY"}};
+float currency_value_list[20] = {USD,EUR,JPY,GBP,CNY,CHF,AUD,CAD,HKD,SGD,INR,KRW,MXN,SEK,NZD,NOK,BRL,ZAR,PLN,TRY}; 
+void get_input(char * input,char * output_line)
 {
-    printf("welcome to currency coverter enter ammount requiered to be converted: ");
-    scanf(&amnt);
-    printf("chose initia currency by enterring the 3 charecter of the currency: ");
-    scanf()
+    printf("%s",output_line);
+    scanf("%s",input);
+}
+
+void program()
+{
+    char input[64];
+    char * close = "close";
+    char * curr1_output_string = "Please enter the first currency: ";
+    int curr1_mod = -1;
+    while(1)
+    {
+        curr1_get:
+        get_input(input,curr1_output_string);
+        printf("%s",input);
+        if(strcmp(input,close))
+        {
+            break;
+        }
+        for(int i = 0;i<20;i++)
+        {
+            printf("%d\n",i);
+            if(strcmp(input,currency_list[i]) == 1)
+            {
+                curr1_mod = i;
+                printf("selected");
+                break;
+            }
+            else if(i==19)
+            {
+                goto curr1_get;
+            }
+        }
+        printf("%s , %f , %d",input,currency_value_list[curr1_mod],curr1_mod);
+    }
+    
+}
+
+
+
+int main()
+{
+    program();
 }
